@@ -24,19 +24,19 @@ export const metadata: Metadata = {
     template: "%s | Blaze Digital Hub",
   },
   description:
-    "Trading guides, exam success packs, design templates and hustle tools built for Nigerian students, traders and creators. Instant delivery, secure Paystack checkout.",
+    "Practical guides, courses and kits for Nigerians — AI skills, jobs, exams, business, home and health. Instant delivery, secure Paystack checkout.",
   keywords: [
     "digital products Nigeria",
-    "forex trading guide",
     "JAMB study pack",
-    "Canva templates",
+    "AI skills Nigeria",
+    "small business Nigeria",
     "student hustle",
     "Ernie Blaze",
   ],
   openGraph: {
     title: "Blaze Digital Hub",
     description:
-      "Premium digital products for Nigerian hustlers — trading, education, design and productivity.",
+      "Practical guides, courses and kits for Nigerians — AI skills, jobs, exams, business, home and health.",
     type: "website",
     locale: "en_NG",
     siteName: "Blaze Digital Hub",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Blaze Digital Hub",
     description:
-      "Premium digital products for Nigerian hustlers — trading, education, design and productivity.",
+      "Practical guides, courses and kits for Nigerians — AI skills, jobs, exams, business, home and health.",
   },
 };
 

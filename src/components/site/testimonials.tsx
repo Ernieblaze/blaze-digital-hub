@@ -18,7 +18,7 @@ export function Testimonials({ products }: { products: Product[] }) {
         <SectionHeading
           eyebrow="Testimonials"
           title="Real people. Real results."
-          description="From first ₦100k milestones to funded trading accounts — here's what the community says."
+          description="Here's what buyers say."
         />
         <StaggerContainer className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (

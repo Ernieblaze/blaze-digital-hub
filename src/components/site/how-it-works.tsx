@@ -61,7 +61,7 @@ export function HowItWorks() {
             Ready to <span className="text-blaze">blaze your own trail</span>?
           </h3>
           <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-            Join thousands of Nigerian students, traders and creators already using these tools.
+            Practical guides and kits for Nigerian students, workers, parents and business owners.
           </p>
           <Button asChild size="lg" className="mt-7 h-12 px-8 text-base font-semibold shadow-lg shadow-orange-500/25">
             <Link href="/#shop">Start Shopping</Link>

@@ -12,7 +12,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
         <SectionHeading
           eyebrow="Featured"
           title="Bestsellers people swear by"
-          description="The products moving the needle for students, traders and vendors across Nigeria right now."
+          description="Our most popular guides and kits for students, workers and business owners across Nigeria."
         />
         <StaggerContainer className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {featuredProducts.map((product) => (

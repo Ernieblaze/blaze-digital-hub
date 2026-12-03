@@ -58,7 +58,7 @@ export function Shop({ products }: { products: Product[] }) {
         <SectionHeading
           eyebrow="Shop"
           title="Every tool in the arsenal"
-          description="Filter by what you need — trading skills, exam success, brand design or extra income."
+          description="Browse by topic or search — AI skills, jobs, exams, business, home and health."
         />
 
         {/* Category filter pills */}

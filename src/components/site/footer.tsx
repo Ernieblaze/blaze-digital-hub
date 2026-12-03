@@ -79,7 +79,7 @@ export function Footer() {
             </Link>
             <p className="mt-4 max-w-sm text-sm text-pretty text-muted-foreground">
               Premium digital products by Ernie Blaze (Coach Ernest Favour) — helping Nigerian
-              students, traders and creators turn skills into income.
+              students, workers and small business owners turn skills into income.
             </p>
             <div className="mt-6">
               <h3 className="mb-2 text-sm font-semibold tracking-wide uppercase">
