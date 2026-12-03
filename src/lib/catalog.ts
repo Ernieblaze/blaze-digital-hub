@@ -89,7 +89,13 @@ export async function getCatalog(): Promise<{ products: Product[]; source: Catal
       .select("*")
       .order("created_at", { ascending: true });
     if (!error && data && data.length > 0) {
-      return { products: (data as ProductRow[]).map(rowToProduct), source: "supabase" };
+      // The bundled file is the current, git-tracked catalog; the database can
+      // be stale (it held only July's products). File products always show and
+      // win on a slug clash; products that exist only in the database (added
+      // from the admin) are appended after them.
+      const fileSlugs = new Set(fileProducts.map((p) => p.slug));
+      const dbOnly = (data as ProductRow[]).map(rowToProduct).filter((p) => !fileSlugs.has(p.slug));
+      return { products: [...fileProducts, ...dbOnly], source: "supabase" };
     }
     if (error) console.error("[catalog] supabase read failed, using file:", error.message);
   }
