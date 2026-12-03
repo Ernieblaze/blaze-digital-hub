@@ -23,5 +23,10 @@ export function supabaseAdmin(): SupabaseClient | null {
   if (!url || !key) return null;
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    // Fail fast instead of hanging a page if Supabase is slow or paused.
+    global: {
+      fetch: (input, init) =>
+        fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(10_000) }),
+    },
   });
 }

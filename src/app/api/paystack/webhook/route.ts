@@ -125,6 +125,25 @@ export async function POST(request: Request) {
   }
 
   const supabase = supabaseAdmin();
+
+  // Paystack retries webhooks. If this reference is already recorded, don't
+  // repeat the one-time side effects (sale alert, coupon count) and don't
+  // re-send a delivery email that already went out.
+  let alreadyRecorded = false;
+  let alreadyDelivered = false;
+  if (supabase) {
+    const { data: existing } = await supabase
+      .from("orders")
+      .select("delivered_at")
+      .eq("paystack_reference", reference)
+      .maybeSingle();
+    if (existing) {
+      alreadyRecorded = true;
+      alreadyDelivered = Boolean(existing.delivered_at);
+    }
+  }
+  if (alreadyDelivered) return new Response("OK (duplicate)", { status: 200 });
+
   if (supabase) {
     const { error } = await supabase.from("orders").upsert(
       {
@@ -152,7 +171,7 @@ export async function POST(request: Request) {
         .eq("email", email)
         .eq("product_slug", product.slug);
     }
-    if (metadata?.coupon_code) {
+    if (metadata?.coupon_code && !alreadyRecorded) {
       const { data: coupon } = await supabase
         .from("coupons")
         .select("uses")
@@ -169,7 +188,7 @@ export async function POST(request: Request) {
   // Awaited: unawaited promises can be dropped when the serverless
   // instance freezes after the response. Failure is still non-fatal.
   try {
-    await sendEmail({
+    if (!alreadyRecorded) await sendEmail({
       to: siteSettings.contactEmail,
       subject: `💰 Sale: ${product?.name ?? "a product"} — ${formatNaira(amount / 100)}`,
       html: `<p><strong>${email}</strong> just paid <strong>${formatNaira(amount / 100)}</strong> for <strong>${product?.name ?? "unknown product"}</strong> (ref ${reference}).${metadata?.ref_code ? ` Referred by code ${metadata.ref_code}.` : ""}</p>`,

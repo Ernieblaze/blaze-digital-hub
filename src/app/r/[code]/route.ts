@@ -25,13 +25,23 @@ export async function GET(
     // Count the click. Must be awaited: on serverless, returning the
     // redirect first can kill the instance before the insert lands.
     const supabase = supabaseAdmin();
+    let known = true; // if the lookup fails, keep the old behaviour
     if (supabase) {
-      const { error } = await supabase
-        .from("ref_clicks")
-        .insert({ ref_code: code.toUpperCase() });
-      if (error) console.error("[ref] click log failed:", error.message);
+      const { data: aff, error: affError } = await supabase
+        .from("affiliates")
+        .select("ref_code")
+        .eq("ref_code", code.toUpperCase())
+        .maybeSingle();
+      if (!affError && !aff) known = false;
+      if (known) {
+        const { error } = await supabase
+          .from("ref_clicks")
+          .insert({ ref_code: code.toUpperCase() });
+        if (error) console.error("[ref] click log failed:", error.message);
+      }
     }
-    cookieStore.set(REF_COOKIE, code.toUpperCase(), {
+    // An unknown code must not overwrite a valid referral already stored.
+    if (known) cookieStore.set(REF_COOKIE, code.toUpperCase(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
