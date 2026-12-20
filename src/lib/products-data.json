@@ -992,7 +992,7 @@
     ],
     "icon": "rocket",
     "cover": "from-orange-500 via-red-500 to-rose-600",
-    "image": "/products/move-abroad/poster-1600x1000.webp",
+    "image": "/products/move-abroad/poster-v2-1600x1000.webp",
     "badge": "New",
     "paystackUrl": "https://paystack.shop/pay/REPLACE-move-abroad",
     "downloadUrl": "private:move-abroad/v1.pdf",
