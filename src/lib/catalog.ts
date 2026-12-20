@@ -36,7 +36,15 @@ type ProductRow = {
   testimonial: Product["testimonial"];
 };
 
+// Redesigned covers for products that live only in the database. Keyed by the
+// old upload's file name, so a newer image uploaded from /admin still wins.
+const COVER_REPLACEMENTS: Record<string, string> = {
+  "understand-your-body-better-as-a-woman-1784873638207.png":
+    "/products/understand-your-body-better-as-a-woman/poster-v2-1600x1000.webp",
+};
+
 function rowToProduct(row: ProductRow): Product {
+  const image = row.image && (COVER_REPLACEMENTS[row.image.split("/").pop() ?? ""] ?? row.image);
   return {
     slug: row.slug,
     name: row.name,
@@ -48,7 +56,7 @@ function rowToProduct(row: ProductRow): Product {
     whatsInside: row.whats_inside ?? [],
     icon: row.icon as Product["icon"],
     cover: row.cover,
-    ...(row.image ? { image: row.image } : {}),
+    ...(image ? { image } : {}),
     ...(row.badge ? { badge: row.badge as Product["badge"] } : {}),
     ...(row.featured ? { featured: true } : {}),
     paystackUrl: row.paystack_url,
